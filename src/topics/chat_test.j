@@ -53,13 +53,13 @@ func testNewRequestAndTheBuilders() {
     def req as json.Value init newRequest("gpt-4o");
     $req = addUserText($req, "Hi");
     $req = addMessage($req, "assistant", "Hello");
-    $req = withTailoredAi($req, "7c26da0a");
+    $req = withTailoredAi($req, "a1b2c3d4");
     $req = withEffort($req, "none");
     testing.assertEqual(
         json.encode($req),
         '{"model":"gpt-4o","messages":[{"role":"user","content":"Hi"},' +
             '{"role":"assistant","content":"Hello"}],' +
-            '"tailoredAiId":"7c26da0a","reasoningEffort":"none"}');
+            '"tailoredAiId":"a1b2c3d4","reasoningEffort":"none"}');
     $req = withJsonOutput($req);
     testing.assertEqual(json.encode(json.get($req, "/responseFormat")), '{"type":"json_object"}');
 }
@@ -251,16 +251,16 @@ func testCitationsOfARagReply() {
     def f as Fake init startFake({"POST /api/v1/llm/chat": answer(200, RAG_REPLY)});
     def reply as json.Value init chat(
         fakeClient($f),
-        withTailoredAi(addUserText(newRequest("gpt-4o"), "Q2?"), "7c26da0a"));
+        withTailoredAi(addUserText(newRequest("gpt-4o"), "Q2?"), "a1b2c3d4"));
     def seen as list of string init stopFake($f);
-    testing.assertEqual(json.asString(bodyOf($seen[0]), "/tailoredAiId"), "7c26da0a");
+    testing.assertEqual(json.asString(bodyOf($seen[0]), "/tailoredAiId"), "a1b2c3d4");
     def cs as list of Citation init citations($reply);
     testing.assertEqual(len($cs), 1);
     testing.assertEqual($cs[0].index, 1);
     testing.assertEqual($cs[0].sourceType, "document");
-    testing.assertEqual($cs[0].documentId, "bff94a7d-c41b-4db6-8471-70e91db19a52");
+    testing.assertEqual($cs[0].documentId, "00000000-0000-4000-8000-000000000002");
     testing.assertEqual($cs[0].documentName, "Document Name.pdf");
-    testing.assertEqual($cs[0].knowledgeBaseId, "8083de83-ce52-43e0-bbe6-234ef7d7dbcf");
+    testing.assertEqual($cs[0].knowledgeBaseId, "00000000-0000-4000-8000-000000000003");
     testing.assertEqual($cs[0].pageContent, "Document Content ...");
     testing.assertEqual($cs[0].pageNumber, 2);
 }

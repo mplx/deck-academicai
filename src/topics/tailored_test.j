@@ -52,7 +52,7 @@ func testCreateTailoredAiSendsItsFields() {
         "AI to help with common customer questions.",
         "You are a friendly and helpful customer support assistant.");
     def seen as list of string init stopFake($f);
-    testing.assertEqual($ai.id, "7c26da0a-71cc-4e8f-8773-9937dda8de15");
+    testing.assertEqual($ai.id, "a1b2c3d4-0000-4000-8000-000000000001");
     testing.assertEqual(
         $ai.systemPrompt,
         "You are a friendly and helpful customer support assistant.");
@@ -90,11 +90,11 @@ func testCreateTailoredAiChecksItsFields() {
 func testTailoredAisAndTheirKnowledgeBases() {
     def f as Fake init startFake({
         "GET /api/v1/tailored-ai/": answer(200, TAI_LIST),
-        "GET /api/v1/tailored-ai/7c26da0a": answer(200, TAI_ONE)
+        "GET /api/v1/tailored-ai/a1b2c3d4": answer(200, TAI_ONE)
     });
     def c as Client init fakeClient($f);
     def ais as list of TailoredAi init tailoredAis($c);
-    def one as TailoredAi init tailoredAi($c, "7c26da0a");
+    def one as TailoredAi init tailoredAi($c, "a1b2c3d4");
     stopFake($f);
     testing.assertEqual(len($ais), 2);
     testing.assertEqual($ais[0].systemPrompt, "");
@@ -105,10 +105,10 @@ func testTailoredAisAndTheirKnowledgeBases() {
 }
 
 func testUpdateTailoredAiSendsOnlyTheChangedFields() {
-    def f as Fake init startFake({"PUT /api/v1/tailored-ai/7c26da0a": answer(200, TAI_ONE)});
+    def f as Fake init startFake({"PUT /api/v1/tailored-ai/a1b2c3d4": answer(200, TAI_ONE)});
     def ai as TailoredAi init updateTailoredAi(
         fakeClient($f),
-        "7c26da0a",
+        "a1b2c3d4",
         TailoredAiChange{name: "", summary: "", systemPrompt: "Answer in German."});
     def seen as list of string init stopFake($f);
     testing.assertEqual($ai.systemPrompt, "Answer in German.");
@@ -117,11 +117,11 @@ func testUpdateTailoredAiSendsOnlyTheChangedFields() {
 
 func testUpdateTailoredAiRefusesAnEmptyOrOverlongChange() {
     testing.assertContains(
-        refusedUpdate("7c26da0a", TailoredAiChange{name: "", summary: "", systemPrompt: ""}),
+        refusedUpdate("a1b2c3d4", TailoredAiChange{name: "", summary: "", systemPrompt: ""}),
         "sets no field");
     testing.assertContains(
         refusedUpdate(
-            "7c26da0a",
+            "a1b2c3d4",
             TailoredAiChange{name: strings.replicate("n", 51), summary: "", systemPrompt: ""}),
         "the name is at most 50");
     testing.assertContains(
@@ -131,19 +131,19 @@ func testUpdateTailoredAiRefusesAnEmptyOrOverlongChange() {
 
 func testConnectAndDisconnectAKnowledgeBase() {
     def f as Fake init startFake({
-        "POST /api/v1/tailored-ai/7c26da0a/knowledge-base": answer(
+        "POST /api/v1/tailored-ai/a1b2c3d4/knowledge-base": answer(
             200,
             '{"success": true, "message": "Connected"}'),
-        "DELETE /api/v1/tailored-ai/7c26da0a": answer(200, KB_DELETED)
+        "DELETE /api/v1/tailored-ai/a1b2c3d4": answer(200, KB_DELETED)
     });
     def c as Client init fakeClient($f);
-    connectKnowledgeBase($c, "7c26da0a", "kb-uuid-1");
-    disconnectKnowledgeBase($c, "7c26da0a");
-    deleteTailoredAi($c, "7c26da0a");
+    connectKnowledgeBase($c, "a1b2c3d4", "kb-uuid-1");
+    disconnectKnowledgeBase($c, "a1b2c3d4");
+    deleteTailoredAi($c, "a1b2c3d4");
     def seen as list of string init stopFake($f);
     testing.assertEqual(rawBodyOf($seen[0]), '{"knowledgeBaseId":"kb-uuid-1"}');
     testing.assertEqual(rawBodyOf($seen[1]), '{"knowledgeBaseId":null}');
-    testing.assertContains(headOf($seen[2]), "DELETE /api/v1/tailored-ai/7c26da0a|");
+    testing.assertContains(headOf($seen[2]), "DELETE /api/v1/tailored-ai/a1b2c3d4|");
 }
 
 func testATailoredAiPostIsNotRetriedOn5xx() {

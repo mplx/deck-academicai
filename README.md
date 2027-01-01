@@ -36,6 +36,16 @@ $req = academicai.addUserText($req, "Name three Austrian universities.");
 io.printf("%s\n", academicai.text(academicai.chat($c, $req)));
 ```
 
+## The same interface elsewhere
+
+| Language | GitHub | Package | Install |
+|---|---|---|---|
+| Jennifer (this one) | [mplx/deck-academicai](https://github.com/mplx/deck-academicai) | [@mplx/academicai](https://registry.jennifer-lang.dev/deck/mplx/academicai) | `jvc add @mplx/academicai` |
+| PHP | [mplx/php-academicai](https://github.com/mplx/php-academicai) | [mplx/academicai](https://packagist.org/packages/mplx/academicai) | `composer require mplx/academicai` |
+| Python | [mplx/python-academicai](https://github.com/mplx/python-academicai) | [academicai](https://pypi.org/project/academicai/) | `pip install academicai` |
+
+All three have the same operations, limits, retries and error messages.
+
 ## Requirements
 
 Jennifer 0.30.0 or newer, the default binary (`jennifer-tiny` has no

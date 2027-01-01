@@ -96,9 +96,9 @@ def const RAG_REPLY as string init '{
             {
                 "index": 1,
                 "source": {
-                    "documentId": "bff94a7d-c41b-4db6-8471-70e91db19a52",
+                    "documentId": "00000000-0000-4000-8000-000000000002",
                     "documentName": "Document Name.pdf",
-                    "knowledgeBaseId": "8083de83-ce52-43e0-bbe6-234ef7d7dbcf",
+                    "knowledgeBaseId": "00000000-0000-4000-8000-000000000003",
                     "pageContent": "Document Content ...",
                     "pageNumber": 2
                 },
@@ -183,7 +183,7 @@ func statusReply(state as string, progress as string, errors as string) {
 def const TAI_CREATED as string init '{
     "data": {
         "createdAt": 1765184807.56,
-        "id": "7c26da0a-71cc-4e8f-8773-9937dda8de15",
+        "id": "a1b2c3d4-0000-4000-8000-000000000001",
         "knowledgeBases": [],
         "name": "Customer Support Assistant",
         "systemPrompt": "You are a friendly and helpful customer support assistant.",
@@ -198,7 +198,7 @@ def const TAI_CREATED as string init '{
 def const TAI_LIST as string init '{
     "data": [
         {
-            "id": "7c26da0a-71cc-4e8f-8773-9937dda8de15",
+            "id": "a1b2c3d4-0000-4000-8000-000000000001",
             "name": "Customer Support Assistant",
             "summary": "AI to help with common customer questions."
         },
@@ -216,7 +216,7 @@ def const TAI_LIST as string init '{
 # a Tailored AI with its knowledge base as a bare id
 def const TAI_ONE as string init '{
     "data": {
-        "id": "7c26da0a",
+        "id": "a1b2c3d4",
         "name": "Helper",
         "summary": "Helps.",
         "systemPrompt": "Answer in German.",
@@ -232,7 +232,7 @@ def const TAI_ONE as string init '{
 def const COST_REPORT as string init '{
     "costs": [
         {
-            "id": "149c6036-e2dc-40c2-ae88-f5593f21a855",
+            "id": "00000000-0000-4000-8000-000000000004",
             "name": "John Doe",
             "email": "john.doe@example.com",
             "freeCredit": 100.0,
@@ -240,7 +240,7 @@ def const COST_REPORT as string init '{
             "clientType": "USER"
         },
         {
-            "id": "bbbbefdc-7a1c-49d7-b0f8-3e6007a811d9",
+            "id": "00000000-0000-4000-8000-000000000005",
             "name": "Integration Client",
             "email": null,
             "freeCredit": 5000,
